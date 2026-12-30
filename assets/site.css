@@ -381,6 +381,7 @@ h1, h2, h3, h4 {
 .lead b, .lead strong { color: var(--text); font-weight: 600; }
 
 .section-head { max-width: 720px; }
+.section-head.wide { max-width: 1040px; }
 .section-head h2 { font-size: clamp(36px, 4.4vw, 56px); margin-top: 18px; }
 .section-head .lead { margin-top: 20px; }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
@@ -594,8 +595,17 @@ section { position: relative; }
   gap: 18px;
   margin-top: 56px;
 }
-@media (max-width: 1100px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+.card-grid.five { grid-template-columns: repeat(6, 1fr); }
+.card-grid.five .film-card { grid-column: span 2; }
+.card-grid.five .film-card:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 1100px) {
+  .card-grid, .card-grid.five { grid-template-columns: repeat(2, 1fr); }
+  .card-grid.five .film-card, .card-grid.five .film-card:nth-child(n+4) { grid-column: auto; }
+  .card-grid.five .film-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .card-grid, .card-grid.five { grid-template-columns: 1fr; }
+}
 
 .film-card {
   display: flex;
@@ -722,6 +732,7 @@ section { position: relative; }
 }
 .img-slot[data-img="cosmic-65"]::after    { background-image: url('../images/cosmic-65.jpg'); }
 .img-slot[data-img="cosmic-75"]::after    { background-image: url('../images/cosmic-75.jpg'); }
+.img-slot[data-img="cosmic-85"]::after    { background-image: url('../images/cosmic-85.jpg'); }
 .img-slot[data-img="cosmic-matt"]::after  { background-image: url('../images/cosmic-matt.jpg'); }
 .img-slot[data-img="cosmic-black"]::after { background-image: url('../images/cosmic-black.jpg'); }
 .img-slot::before {
@@ -839,6 +850,30 @@ section { position: relative; }
   .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 
+/* Power numbers (COSMIC-85) --------------------------------------------------- */
+
+.power-base { margin-top: 44px; font-size: 15px; font-weight: 600; color: var(--accent); }
+.power-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+.power {
+  padding: 32px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--accent-soft), transparent 65%), var(--bg-2);
+}
+.power-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.26em; color: var(--text-3); }
+.power-num { font-size: clamp(76px, 10vw, 136px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; margin-top: 14px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.power-num small { font-size: 0.5em; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+.power-label { font-size: 18px; font-weight: 600; color: var(--text); margin-top: 14px; }
+.power-label em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 500; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.power-bars { display: grid; gap: 10px; margin-top: 26px; }
+.power-bar { display: grid; grid-template-columns: 82px 1fr 56px; align-items: center; gap: 12px; font-size: 12.5px; color: var(--text-3); }
+.power-bar i { display: block; height: 8px; border-radius: 4px; background: var(--line-strong); }
+.power-bar b { font-weight: 600; text-align: right; white-space: nowrap; }
+.power-bar.me { color: var(--text); }
+.power-bar.me i { background: var(--accent); }
+.power-note { margin-top: 16px; max-width: 900px; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+@media (max-width: 700px) { .power-grid { grid-template-columns: 1fr; } .power { padding: 26px 22px; } }
+
 /* Tables (compare / price) --------------------------------------------------- */
 
 .table-wrap {
@@ -866,8 +901,18 @@ td.price-pos span { color: var(--text-3); font-family: var(--font); font-weight:
 td.hl.price-pos { color: var(--accent); }
 .table-note { color: var(--text-3); font-size: 13px; margin-top: 16px; }
 
+.compare-table { min-width: 1080px; }
+.compare-table td:first-child, .compare-table th:first-child { width: 120px; }
+
+.class-guide { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.class-guide > div { display: flex; align-items: baseline; gap: 12px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.class-guide dt { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.class-guide dd { margin: 0; font-size: 14.5px; color: var(--text-2); }
+.class-guide dd span { white-space: nowrap; }
+
 .price-block { margin-top: 48px; }
 .price-block.first { margin-top: 0; }
+.section-head + .price-block.first { margin-top: 64px; }
 .price-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .price-head h3 { font-size: 30px; letter-spacing: -0.04em; font-weight: 600; }
 .price-head .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: var(--text-3); }

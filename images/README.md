@@ -10,6 +10,7 @@
 | `hero-quote.jpg`  | 견적안내 페이지 상단 배경 | 2400×1000 | 어둡게 오버레이됨 |
 | `cosmic-65.jpg`   | 라인업 > COSMIC-65 시공 예시   | 1600×1200 (4:3) | |
 | `cosmic-75.jpg`   | 라인업 > COSMIC-75 시공 예시   | 1600×1200 (4:3) | |
+| `cosmic-85.jpg`   | 라인업 > COSMIC-85 시공 예시   | 1600×1200 (4:3) | |
 | `cosmic-matt.jpg` | 라인업 > COSMIC-MATT 시공 예시 | 1600×1200 (4:3) | |
 | `cosmic-black.jpg`| 라인업 > COSMIC-BLACK 시공 예시| 1600×1200 (4:3) | |
 

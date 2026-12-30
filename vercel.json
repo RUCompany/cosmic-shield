@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/warranty", "destination": "https://cosmic-shield.vercel.app/warranty", "permanent": false },
+    { "source": "/warranty/:path*", "destination": "https://cosmic-shield.vercel.app/warranty/:path*", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
