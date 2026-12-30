@@ -384,6 +384,8 @@ h1, h2, h3, h4 {
 .section-head.wide { max-width: 1040px; }
 .section-head h2 { font-size: clamp(36px, 4.4vw, 56px); margin-top: 18px; }
 .section-head .lead { margin-top: 20px; }
+.product-lead .eyebrow { font-size: clamp(16px, 2vw, 26px); letter-spacing: 0.12em; }
+.product-lead h2 { font-size: clamp(26px, 2.9vw, 38px); line-height: 1.35; }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 
 .hairline { height: 1px; background: var(--line); }
